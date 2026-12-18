@@ -172,7 +172,9 @@ No automated test suite was run.
 
 ## Screenshots
 
-Screenshots will be added before submission.
+## Screenshots
+
+![Task Manager Application](screenshots/task-manager.png)
 
 ## AI Development Experience
 
