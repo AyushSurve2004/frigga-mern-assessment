@@ -1,20 +1,21 @@
 # MERN Task Manager
 
-A full-stack task manager built with MongoDB, Express, React, and Node.js. It allows users to create, view, complete, and delete tasks.
+A full-stack task manager built using MongoDB, Express.js, React.js, and Node.js. It allows users to create, view, complete, undo completion, and delete tasks.
 
 ## Features
 
 - View existing tasks
 - Add a new task
-- Mark a task as complete or incomplete
-- Delete a task
+- Mark tasks as complete or incomplete
+- Delete tasks
 - Display API and validation errors in the frontend
 - Store tasks in MongoDB
+- Preserve tasks after refreshing the application
 
 ## Technologies Used
 
 ### Frontend
-- React
+- React.js
 - Vite
 - JavaScript
 - HTML
@@ -23,12 +24,23 @@ A full-stack task manager built with MongoDB, Express, React, and Node.js. It al
 
 ### Backend
 - Node.js
-- Express
+- Express.js
 - Mongoose
 - MongoDB
 - dotenv
 - CORS
 - Nodemon
+
+## Application Architecture
+
+The application follows a simple client-server architecture:
+
+1. React frontend provides the task management interface.
+2. Express.js backend exposes REST API endpoints.
+3. Mongoose handles communication between the backend and MongoDB.
+4. MongoDB stores task records.
+
+The frontend communicates with the backend using HTTP requests.
 
 ## Project Structure
 
@@ -49,91 +61,88 @@ frigga-mern-assessment/
 │   │   └── Task.js
 │   ├── routes/
 │   │   └── taskRoutes.js
+│   ├── .env.example
 │   ├── server.js
 │   └── package.json
-└── .gitignore
+├── screenshots/
+│   └── task-manager.png
+├── .gitignore
+└── README.md
 ```
 
-Create `server/.env.example` before submission. This file does not exist yet.
-
-Do not commit `server/.env` because it contains private credentials.
+The actual database credentials are stored in `server/.env`. This file is excluded from Git using `.gitignore` and is not included in the public repository.
 
 ## Installation and Setup
 
-Install Node.js and configure a MongoDB database before running the project.
+### Prerequisites
 
-### Backend Setup
+- Node.js and npm
+- MongoDB Atlas account or a local MongoDB installation
+- Git
+
+### 1. Clone the Repository
+
+```powershell
+git clone https://github.com/AyushSurve2004/frigga-mern-assessment.git
+cd frigga-mern-assessment
+```
+
+### 2. Backend Setup
 
 ```powershell
 cd server
 npm install
 ```
 
-Create `server/.env`:
+Create a `.env` file inside the `server` directory using `.env.example` as a reference.
+
+Configure the environment variables:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 ```
 
-### Frontend Setup
+Replace the MongoDB connection string with your own valid connection string.
 
-Open another terminal:
+### 3. Frontend Setup
+
+Open another terminal from the project root:
 
 ```powershell
 cd client
 npm install
 ```
 
-### MongoDB Configuration
-
-Set `MONGO_URI` in `server/.env` to a valid MongoDB connection string.
-
-Local MongoDB example:
-
-```env
-MONGO_URI=mongodb://127.0.0.1:27017/task-manager
-```
-
-For MongoDB Atlas, use your database connection string.
-
-The backend supports an optional `PORT` environment variable. It defaults to `5000`.
-
 ## Running the Application
 
-### Start Backend
+### Start the Backend
 
-From the project directory:
-
-```powershell
-cd server
-npm start
-```
-
-For automatic restarts during development:
+From the `server` directory:
 
 ```powershell
 npm run dev
 ```
 
-Backend URL:
+The backend runs on:
 
 `http://localhost:5000`
 
-### Start Frontend
+### Start the Frontend
 
-Open another terminal:
+From the `client` directory, in another terminal:
 
 ```powershell
-cd client
 npm run dev
 ```
 
-Vite usually runs the frontend at:
+The Vite development server usually runs on:
 
 `http://localhost:5173`
 
-The frontend sends requests to:
+Open the frontend URL in your browser to use the application.
+
+The frontend sends API requests to:
 
 `http://localhost:5000/api/tasks`
 
@@ -142,21 +151,26 @@ The frontend sends requests to:
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/api/tasks` | Retrieve all tasks |
-| POST | `/api/tasks` | Add a task |
+| POST | `/api/tasks` | Add a new task |
 | PATCH | `/api/tasks/:id` | Update task completion status |
 | DELETE | `/api/tasks/:id` | Delete a task |
 
-## Verified API and Validation Checks
+## Testing and Validation
 
-The following checks were performed against the running backend:
+The following checks were performed during development:
 
-- `GET /` returned `200 OK`.
-- `GET /api/tasks` returned `200 OK` with JSON task data.
-- MongoDB connected successfully and the backend started on port `5000`.
-- Successful task creation was verified.
-- Successful task completion updates were verified.
-- Successful task deletion was verified.
-- A PATCH request with a non-boolean `completed` value returned `400 Bad Request`:
+- Verified MongoDB connectivity and backend startup.
+- Tested retrieving tasks using the GET endpoint.
+- Verified successful task creation.
+- Verified successful task completion updates.
+- Verified successful task deletion.
+- Tested empty and invalid task titles.
+- Tested invalid completion values and confirmed the API returned `400 Bad Request`.
+- Tested invalid task IDs.
+- Manually tested adding, viewing, completing, undoing, deleting, and refreshing tasks in the browser.
+- Ran JavaScript syntax checks and a frontend production build.
+
+Example validation response for an invalid completion value:
 
 ```json
 {
@@ -164,13 +178,9 @@ The following checks were performed against the running backend:
 }
 ```
 
-- DELETE requests using an invalid task ID returned `400 Bad Request`.
-- Frontend lint ran and reported one React set-state-in-effect warning.
-- JavaScript syntax and API response checks were performed.
+The frontend lint check reported one React set-state-in-effect warning.
 
-No automated test suite was run.
-
-## Screenshots
+No automated test suite was run; the major workflows and API operations were tested manually.
 
 ## Screenshots
 
@@ -178,16 +188,51 @@ No automated test suite was run.
 
 ## AI Development Experience
 
-CodeZero was used to inspect and improve the MERN project. The following files were modified:
+I used the Code0 VS Code extension during development to understand the existing project, improve API validation, handle frontend errors, and review the implementation.
 
-- `client/src/App.jsx`: Improved frontend API error handling and user-visible error messages.
-- `server/routes/taskRoutes.js`: Added backend input validation for task titles and completion values.
-- `server/server.js`: Improved MongoDB startup handling.
+I also independently checked the modified code, tested API responses, verified MongoDB connectivity, and tested the application workflows in the browser.
 
-## CodeZero Tasks
+## CodeZero Development Activities
 
-1. **Initial project review:** Inspected the frontend, backend, MongoDB integration, API routes, validation, and project configuration.
-2. **Backend input validation:** Updated task-route validation for task titles and completion values.
-3. **Frontend error handling:** Updated the React frontend to display API error messages.
-4. **MongoDB startup improvement:** Updated startup handling so the server starts after a successful MongoDB connection.
-5. **Final project verification:** Verified MongoDB connectivity, selected API responses, frontend lint, and JavaScript syntax.
+### 1. Initial Project Review
+
+- **CodeZero assistance:** Reviewed the existing React frontend, Express backend, API routes, MongoDB integration, and project configuration.
+- **Independent verification:** Inspected the project structure and checked the identified issues against the actual source files.
+- **Outcome:** Identified areas requiring improvements before finalizing the application.
+
+### 2. Backend Input Validation
+
+- **CodeZero assistance:** Improved task title validation and added boolean validation for the task completion field in `server/routes/taskRoutes.js`.
+- **Independent verification:** Tested empty titles, invalid title types, and invalid completion values using API requests.
+- **Outcome:** Invalid inputs return appropriate `400 Bad Request` responses, while valid requests work correctly.
+
+### 3. Frontend Error Handling
+
+- **CodeZero assistance:** Improved API error handling in `client/src/App.jsx` and added user-visible error messages.
+- **Independent verification:** Tested task creation, completion updates, deletion, and frontend behavior in the browser.
+- **Outcome:** API errors can be displayed to users instead of being silently ignored.
+
+### 4. MongoDB Startup Improvement
+
+- **CodeZero assistance:** Improved `server/server.js` so the backend starts listening after a successful MongoDB connection.
+- **Independent verification:** Checked the backend startup logs and confirmed successful database connectivity.
+- **Outcome:** The backend waits for a successful database connection before starting the server.
+
+### 5. Final Project Verification
+
+- **CodeZero assistance:** Reviewed the final project and checked backend syntax, frontend build, API behavior, and validation handling.
+- **Independent verification:** Manually tested the major application workflows and checked MongoDB connectivity.
+- **Outcome:** Confirmed the application was functioning and documented the known lint warning and absence of an automated test suite.
+
+## Known Limitations
+
+- The application does not include user authentication or individual user accounts.
+- The frontend currently uses a local backend API URL.
+- An automated test suite has not been implemented.
+- The application is intended as a small practical MERN project.
+
+## Author
+
+**Ayush Surve**
+
+GitHub: [AyushSurve2004](https://github.com/AyushSurve2004)
